@@ -267,6 +267,57 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
+    /* HERO: foto ao lado do nome */
+    .hero-id { display: flex; align-items: center; gap: 28px; }
+    .hero-photo { flex: none; width: 190px; aspect-ratio: 4/5; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 48px -24px var(--shadow); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .loc-hero { font-size: .85rem; color: var(--muted); margin-top: 12px; }
+
+    /* DESTAQUES */
+    .highlights { padding: 8px 0 24px; }
+    .hl { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; border-radius: 24px; background: linear-gradient(135deg, #6D3AED 0%, #3B4FE0 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(109,58,237,.55); overflow: hidden; }
+    .hl > div { padding: 30px 28px; }
+    .hl > div + div { border-left: 1px solid rgba(255,255,255,.18); }
+    .hl-stat b { display: block; font-family: var(--display); font-size: 3rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: 10px; }
+    .hl-stat span { font-size: .9rem; color: rgba(255,255,255,.82); line-height: 1.45; display: block; }
+    .hl-skills { background: rgba(255,255,255,.08); }
+    .hl-title { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .hl-skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hl-skills li { font-size: .86rem; font-weight: 600; padding: 7px 13px 7px 11px; border-radius: 99px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); }
+    .hl-skills li::before { content: '✓ '; color: #A7F3D0; }
+    [data-theme="dark"] .hl { background: linear-gradient(135deg, #4B27B8 0%, #2A3BA8 100%); }
+
+    /* QUEM SOU dentro de cases */
+    .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid #332D4E; }
+    .intro h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: #fff; margin-bottom: 14px; }
+    .intro-text p { color: #C9C3DC; margin-bottom: 14px; font-size: 1.02rem; }
+    .intro-text strong { color: #fff; }
+    .intro-side .quote { color: #fff !important; border-left-color: #B9A2FF; margin-top: 0; }
+    .intro-side .sec-lead { font-size: 1rem; }
+
+    /* WHATSAPP */
+    .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 60; display: flex; align-items: center; gap: 0; height: 58px; min-width: 58px; padding: 0 17px; border-radius: 99px; background: #25D366; color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; box-shadow: 0 12px 28px -8px rgba(37,211,102,.6); transition: transform .2s, gap .25s; }
+    .wa-float svg { width: 25px; height: 25px; flex: none; }
+    .wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s ease; }
+    .wa-float:hover { transform: translateY(-3px); gap: 10px; }
+    .wa-float:hover span { max-width: 220px; }
+    .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #25D366; animation: ring 2.4s ease-out infinite; }
+    @keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+    @media (max-width: 560px) { .wa-float { right: 16px; bottom: 16px; height: 54px; min-width: 54px; padding: 0 15px; } }
+
+    @media (max-width: 920px) {
+      .hl { grid-template-columns: repeat(3, 1fr); }
+      .hl-skills { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid rgba(255,255,255,.18); }
+      .intro { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 560px) {
+      .hl { grid-template-columns: 1fr; }
+      .hl > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
+      .hl > div { padding: 22px; }
+      .hl-stat b { font-size: 2.4rem; }
+      .hero-id { gap: 18px; }
+      .hero-photo { width: 120px; border-radius: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -279,10 +330,9 @@
   <div class="wrap nav-in">
     <a href="#top" class="logo">Laura<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a></li>
-      <li><a href="#cases">Cases</a></li>
       <li><a href="#abordagem"><span class="pt">Abordagem</span><span class="en">Approach</span></a></li>
       <li><a href="#trajetoria"><span class="pt">Trajetória</span><span class="en">Experience</span></a></li>
+      <li><a href="#cases"><span class="pt">Sobre &amp; cases</span><span class="en">About &amp; cases</span></a></li>
     </ul>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Idioma / Language">
@@ -302,7 +352,13 @@
   <div class="wrap hero-grid">
     <div>
       <div class="status"><span class="pt">Aberta a oportunidades</span><span class="en">Open to opportunities</span></div>
-      <h1>Laura<br><em>Duarte</em></h1>
+      <div class="hero-id">
+        <div class="hero-photo"><img src="images/IMG_8637.JPG" alt="Laura Duarte"></div>
+        <div>
+          <h1>Laura<br><em>Duarte</em></h1>
+          <p class="loc-hero">📍 Guaíba, RS<span class="en">, Brazil</span></p>
+        </div>
+      </div>
       <p class="role"><span class="pt">Product Owner · 7 anos em dados e produto</span><span class="en">Product Owner · 7 years in data and product</span></p>
       <p class="lead pt">Transformo necessidades de negócio em <strong>produto que entrega valor</strong>, priorizando com dados e não com opinião.</p>
       <p class="lead en">I turn business needs into <strong>products that deliver value</strong>, prioritizing with data, not opinions.</p>
@@ -310,16 +366,9 @@
         <a href="#cases" class="btn btn-solid"><span class="pt">Ver cases ↓</span><span class="en">See cases ↓</span></a>
         <a href="https://www.linkedin.com/in/lauraduartecastro/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
       </div>
-      <div class="chips">
-        <span class="chip">Scrum</span>
-        <span class="chip"><span class="pt">Gestão de backlog</span><span class="en">Backlog management</span></span>
-        <span class="chip"><span class="pt">Histórias de usuário</span><span class="en">User stories</span></span>
-        <span class="chip">Discovery</span>
-        <span class="chip">KPIs</span>
-      </div>
     </div>
 
-    <div>
+    <div class="hero-visual">
       <div class="board" aria-live="polite">
         <article class="story" id="story">
           <div class="story-top"><span id="s-id"></span><span class="tag todo" id="s-tag"></span></div>
@@ -337,33 +386,131 @@
   </div>
 </header>
 
-<section id="sobre">
-  <div class="wrap about-grid">
-    <div class="reveal">
-      <div class="photo"><img src="images/IMG_8637.JPG" alt="Laura Duarte" loading="lazy"></div>
-      <p class="loc">📍 Guaíba, Rio Grande do Sul<span class="en">, Brazil</span></p>
+<section class="highlights" id="destaques" aria-label="Destaques">
+  <div class="wrap">
+    <div class="hl reveal">
+      <div class="hl-stat"><b>7</b><span class="pt">anos de experiência em dados, tecnologia e produto</span><span class="en">years of experience in data, technology and product</span></div>
+      <div class="hl-stat"><b>−40%</b><span class="pt">tempo operacional com automação de relatórios</span><span class="en">operational time through report automation</span></div>
+      <div class="hl-stat"><b>3</b><span class="pt">áreas de negócio atendidas: comercial, logística e financeiro</span><span class="en">business areas served: sales, logistics and finance</span></div>
+      <div class="hl-skills">
+        <p class="hl-title"><span class="pt">Especialidades</span><span class="en">Core skills</span></p>
+        <ul>
+          <li>Scrum</li>
+          <li><span class="pt">Gestão de backlog</span><span class="en">Backlog management</span></li>
+          <li><span class="pt">Histórias de usuário</span><span class="en">User stories</span></li>
+          <li>Discovery</li>
+          <li>KPIs</li>
+        </ul>
+      </div>
     </div>
-    <div class="about-text reveal">
-      <p class="eyebrow"><span class="pt">// quem sou</span><span class="en">// about me</span></p>
-      <h2 class="pt">Comecei nos dados.<br>Cheguei ao produto.</h2>
-      <h2 class="en">I started in data.<br>I ended up in product.</h2>
+  </div>
+</section>
 
-      <p class="pt">Sou <strong>Product Owner com 7 anos de experiência</strong> em tecnologia, dados e produto. Comecei no suporte de TI, passei por Business Intelligence construindo dashboards, pipelines e migrações para a nuvem, e aprendi na prática o que as áreas de negócio realmente precisam.</p>
-      <p class="en">I'm a <strong>Product Owner with 7 years of experience</strong> in technology, data and product. I started in IT support, moved into Business Intelligence building dashboards, pipelines and cloud migrations, and learned first-hand what business teams really need.</p>
+<section id="abordagem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="pt">// abordagem</span><span class="en">// approach</span></p>
+      <h2 class="pt">Como eu trabalho com produto</h2>
+      <h2 class="en">How I work on product</h2>
+      <p class="sec-lead pt">Meu trabalho começa entendendo o problema e só termina quando a entrega funciona na prática.</p>
+      <p class="sec-lead en">My work starts by understanding the problem and only ends when the delivery works in practice.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3><span class="pt">Escutar</span><span class="en">Listen</span></h3>
+        <p class="pt">Discovery com as áreas de negócio: entender a dor real antes de falar de solução.</p>
+        <p class="en">Discovery with business areas: understand the real pain before talking about solutions.</p>
+        <div class="art"><span class="pt">→ mapa de necessidades</span><span class="en">→ needs map</span></div>
+      </div>
+      <div class="step reveal">
+        <h3><span class="pt">Medir</span><span class="en">Measure</span></h3>
+        <p class="pt">Definir os KPIs que mostram se o problema foi resolvido e olhar os dados de hoje.</p>
+        <p class="en">Define the KPIs that show whether the problem is solved, and look at today's data.</p>
+        <div class="art"><span class="pt">→ métricas de sucesso</span><span class="en">→ success metrics</span></div>
+      </div>
+      <div class="step reveal">
+        <h3><span class="pt">Priorizar</span><span class="en">Prioritize</span></h3>
+        <p class="pt">Backlog ordenado por valor para o negócio, necessidade do usuário e viabilidade técnica.</p>
+        <p class="en">A backlog ordered by business value, user need and technical feasibility.</p>
+        <div class="art"><span class="pt">→ backlog priorizado</span><span class="en">→ prioritized backlog</span></div>
+      </div>
+      <div class="step reveal">
+        <h3><span class="pt">Validar</span><span class="en">Validate</span></h3>
+        <p class="pt">Histórias com critérios de aceitação claros, review com stakeholders e iteração a partir do resultado.</p>
+        <p class="en">Stories with clear acceptance criteria, reviews with stakeholders and iteration based on results.</p>
+        <div class="art"><span class="pt">→ entrega aceita</span><span class="en">→ accepted delivery</span></div>
+      </div>
+    </div>
 
-      <p class="pt">Como PO, faço a ponte entre negócio e time técnico: <strong>cuido da visão e da priorização do backlog</strong>, conduzo as cerimônias ágeis e escrevo histórias com critérios de aceitação claros.</p>
-      <p class="en">As a PO, I bridge business and engineering: <strong>I own the product vision and backlog prioritization</strong>, run agile ceremonies and write stories with clear acceptance criteria.</p>
+    <div class="tools">
+      <div class="tool reveal"><h4><span class="pt">Produto &amp; agilidade</span><span class="en">Product &amp; agile</span></h4><div class="chips"><span class="chip">Scrum</span><span class="chip">Backlog</span><span class="chip"><span class="pt">Histórias de usuário</span><span class="en">User stories</span></span><span class="chip"><span class="pt">Critérios de aceitação</span><span class="en">Acceptance criteria</span></span><span class="chip">Discovery</span><span class="chip">Stakeholders</span></div></div>
+      <div class="tool reveal"><h4><span class="pt">Dados</span><span class="en">Data</span></h4><div class="chips"><span class="chip">SQL / PL-SQL</span><span class="chip">Qlik Sense</span><span class="chip">Qlik NPrinting</span><span class="chip">Apache NiFi</span><span class="chip">ETL</span><span class="chip">KPIs</span></div></div>
+      <div class="tool reveal"><h4>Cloud</h4><div class="chips"><span class="chip">AWS Athena</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">Crawler</span><span class="chip">Google Cloud</span></div></div>
+    </div>
+  </div>
+</section>
 
-      <p class="quote pt">Um bom produto nasce da escuta ativa, de objetivos claros e de iterações guiadas por evidência.</p>
-      <p class="quote en">Good products come from active listening, clear goals and evidence-driven iterations.</p>
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="pt">// trajetória</span><span class="en">// experience</span></p>
+      <h2 class="pt">De dados a produto</h2>
+      <h2 class="en">From data to product</h2>
+      <p class="sec-lead pt">7 anos entre tecnologia, Business Intelligence e produto: de construir dados a decidir o que construir.</p>
+      <p class="sec-lead en">7 years across technology, Business Intelligence and product: from building data to deciding what to build.</p>
+    </div>
+    <div class="path">
+      <ol class="timeline reveal">
+        <li class="now">
+          <span class="t-date"><span class="pt">abr 2026 — dez 2026</span><span class="en">Apr 2026 — Dec 2026</span></span>
+          <h3>Product Owner</h3>
+          <p class="t-org">Grupo Panvel</p>
+          <ul class="pt"><li>Visão e priorização do backlog alinhadas à estratégia</li><li>Cerimônias ágeis com o time de desenvolvimento</li><li>Histórias, critérios de aceitação e discovery com stakeholders</li><li>Decisões de priorização baseadas em dados e métricas</li></ul>
+          <ul class="en"><li>Product vision and backlog prioritization aligned with strategy</li><li>Agile ceremonies with the development team</li><li>Stories, acceptance criteria and discovery with stakeholders</li><li>Data- and metrics-driven prioritization decisions</li></ul>
+        </li>
+        <li>
+          <span class="t-date"><span class="pt">set 2023 — abr 2026</span><span class="en">Sep 2023 — Apr 2026</span></span>
+          <h3><span class="pt">Analista de Business Intelligence</span><span class="en">Business Intelligence Analyst</span></h3>
+          <p class="t-org">Grupo Panvel</p>
+          <ul class="pt"><li>Dashboards em Qlik Sense para comercial, logística e financeiro</li><li>Automação com NPrinting (−40% de tempo operacional)</li><li>Pipelines com Apache NiFi e PL/SQL</li></ul>
+          <ul class="en"><li>Qlik Sense dashboards for sales, logistics and finance</li><li>NPrinting automation (−40% operational time)</li><li>Pipelines with Apache NiFi and PL/SQL</li></ul>
+        </li>
+        <li>
+          <span class="t-date"><span class="pt">jul 2021 — set 2023</span><span class="en">Jul 2021 — Sep 2023</span></span>
+          <h3><span class="pt">Desenvolvedora de Business Intelligence</span><span class="en">Business Intelligence Developer</span></h3>
+          <p class="t-org">Grupo Panvel</p>
+          <ul class="pt"><li>Soluções analíticas com foco em usabilidade</li><li>Migração de BI para a AWS</li><li>Requisitos de dados e KPIs com stakeholders</li></ul>
+          <ul class="en"><li>Analytics solutions focused on usability</li><li>BI migration to AWS</li><li>Data requirements and KPIs with stakeholders</li></ul>
+        </li>
+        <li>
+          <span class="t-date"><span class="pt">set 2019 — jul 2021</span><span class="en">Sep 2019 — Jul 2021</span></span>
+          <h3><span class="pt">Estagiária de Business Intelligence</span><span class="en">Business Intelligence Intern</span></h3>
+          <p class="t-org">Grupo Panvel</p>
+          <ul class="pt"><li>Painéis em QlikView e Qlik Sense</li><li>Extração e tratamento de dados com SQL</li><li>Documentação de processos ETL</li></ul>
+          <ul class="en"><li>QlikView and Qlik Sense dashboards</li><li>Data extraction and processing with SQL</li><li>ETL process documentation</li></ul>
+        </li>
+        <li>
+          <span class="t-date"><span class="pt">ago 2017 — jan 2019</span><span class="en">Aug 2017 — Jan 2019</span></span>
+          <h3><span class="pt">Estagiária de TI</span><span class="en">IT Intern</span></h3>
+          <p class="t-org"><span class="pt">12ª Coordenadoria Regional de Educação · Porto Alegre</span><span class="en">12th Regional Education Office · Porto Alegre</span></p>
+          <ul class="pt"><li>Projeto de servidor na nuvem</li><li>Manutenção de redes e computadores</li><li>Treinamento de professores</li></ul>
+          <ul class="en"><li>Cloud server project</li><li>Network and computer maintenance</li><li>Teacher training</li></ul>
+        </li>
+      </ol>
 
-      <p class="pt">Meu diferencial é a base técnica: falo SQL, entendo de onde vem cada número e valido hipóteses direto nos dados antes de levar uma decisão ao time.</p>
-      <p class="en">My edge is my technical background: I speak SQL, know where every number comes from and validate hypotheses directly in the data before bringing a decision to the team.</p>
-
-      <div class="stats">
-        <div class="stat"><b>7</b><span class="pt">anos de experiência em dados, tecnologia e produto</span><span class="en">years of experience in data, technology and product</span></div>
-        <div class="stat"><b>−40%</b><span class="pt">tempo operacional com automação de relatórios</span><span class="en">operational time through report automation</span></div>
-        <div class="stat"><b>3</b><span class="pt">áreas de negócio atendidas: comercial, logística e financeiro</span><span class="en">business areas served: sales, logistics and finance</span></div>
+      <div class="reveal">
+        <p class="sub"><span class="pt">Formação</span><span class="en">Education</span></p>
+        <div class="edu">
+          <div class="edu-item"><div><b class="pt">Inteligência de Mercado e Análise de Dados</b><b class="en">Market Intelligence and Data Analysis</b><span>UNOPAR</span></div><em>2022–2024</em></div>
+          <div class="edu-item"><div><b class="pt">Técnico em Informática</b><b class="en">IT Technical Program</b><span>E.E.E.P. Solon Tavares</span></div><em>2016–2018</em></div>
+        </div>
+        <p class="sub" style="margin-top:36px"><span class="pt">Cursos</span><span class="en">Courses</span></p>
+        <div class="edu">
+          <div class="edu-item"><div><b>Big Data and Machine Learning Fundamentals</b><span>Google Cloud · Coursera</span></div><em>10h</em></div>
+          <div class="edu-item"><div><b>Building Batch Data Pipelines on GCP</b><span>Google Cloud · Coursera</span></div><em>15h</em></div>
+          <div class="edu-item"><div><b>Modernizing Data Lakes and Data Warehouses with GCP</b><span>Google Cloud · Coursera</span></div><em>15h</em></div>
+          <div class="edu-item"><div><b class="pt">Big Data Fundamentos</b><b class="en">Big Data Fundamentals</b><span>Data Science Academy</span></div><em>12h</em></div>
+        </div>
       </div>
     </div>
   </div>
@@ -372,11 +519,31 @@
 <section id="cases">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">// cases</p>
+      <p class="eyebrow"><span class="pt">// quem sou &amp; cases</span><span class="en">// about me &amp; cases</span></p>
       <h2 class="pt">Do problema de negócio à entrega.</h2>
       <h2 class="en">From business problem to delivery.</h2>
-      <p class="sec-lead pt">Projetos em que o desafio era entender o que a área precisava, priorizar o que gerava mais valor e garantir que a entrega funcionasse no dia a dia.</p>
-      <p class="sec-lead en">Projects where the challenge was understanding what the business needed, prioritizing what delivered the most value and making sure it worked day to day.</p>
+    </div>
+    <div class="intro reveal">
+      <div class="intro-text">
+        <h3 class="pt">Comecei nos dados. Cheguei ao produto.</h3>
+        <h3 class="en">I started in data. I ended up in product.</h3>
+      <p class="pt">Sou <strong>Product Owner com 7 anos de experiência</strong> em tecnologia, dados e produto. Comecei no suporte de TI, passei por Business Intelligence construindo dashboards, pipelines e migrações para a nuvem, e aprendi na prática o que as áreas de negócio realmente precisam.</p>
+      <p class="en">I'm a <strong>Product Owner with 7 years of experience</strong> in technology, data and product. I started in IT support, moved into Business Intelligence building dashboards, pipelines and cloud migrations, and learned first-hand what business teams really need.</p>
+
+      <p class="pt">Como PO, faço a ponte entre negócio e time técnico: <strong>cuido da visão e da priorização do backlog</strong>, conduzo as cerimônias ágeis e escrevo histórias com critérios de aceitação claros.</p>
+      <p class="en">As a PO, I bridge business and engineering: <strong>I own the product vision and backlog prioritization</strong>, run agile ceremonies and write stories with clear acceptance criteria.</p>
+
+
+      <p class="pt">Meu diferencial é a base técnica: falo SQL, entendo de onde vem cada número e valido hipóteses direto nos dados antes de levar uma decisão ao time.</p>
+      <p class="en">My edge is my technical background: I speak SQL, know where every number comes from and validate hypotheses directly in the data before bringing a decision to the team.</p>
+
+      </div>
+      <div class="intro-side">
+        <p class="quote pt">Um bom produto nasce da escuta ativa, de objetivos claros e de iterações guiadas por evidência.</p>
+        <p class="quote en">Good products come from active listening, clear goals and evidence-driven iterations.</p>
+        <p class="sec-lead pt">Abaixo, projetos em que o desafio era entender o que a área precisava, priorizar o que gerava mais valor e garantir que a entrega funcionasse no dia a dia.</p>
+        <p class="sec-lead en">Below are projects where the challenge was understanding what the business needed, prioritizing what delivered the most value and making sure it worked day to day.</p>
+      </div>
     </div>
 
     <div class="filters" id="filters">
@@ -497,116 +664,6 @@
   </div>
 </section>
 
-<section id="abordagem">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow"><span class="pt">// abordagem</span><span class="en">// approach</span></p>
-      <h2 class="pt">Como eu trabalho com produto</h2>
-      <h2 class="en">How I work on product</h2>
-      <p class="sec-lead pt">Meu trabalho começa entendendo o problema e só termina quando a entrega funciona na prática.</p>
-      <p class="sec-lead en">My work starts by understanding the problem and only ends when the delivery works in practice.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <h3><span class="pt">Escutar</span><span class="en">Listen</span></h3>
-        <p class="pt">Discovery com as áreas de negócio: entender a dor real antes de falar de solução.</p>
-        <p class="en">Discovery with business areas: understand the real pain before talking about solutions.</p>
-        <div class="art"><span class="pt">→ mapa de necessidades</span><span class="en">→ needs map</span></div>
-      </div>
-      <div class="step reveal">
-        <h3><span class="pt">Medir</span><span class="en">Measure</span></h3>
-        <p class="pt">Definir os KPIs que mostram se o problema foi resolvido e olhar os dados de hoje.</p>
-        <p class="en">Define the KPIs that show whether the problem is solved, and look at today's data.</p>
-        <div class="art"><span class="pt">→ métricas de sucesso</span><span class="en">→ success metrics</span></div>
-      </div>
-      <div class="step reveal">
-        <h3><span class="pt">Priorizar</span><span class="en">Prioritize</span></h3>
-        <p class="pt">Backlog ordenado por valor para o negócio, necessidade do usuário e viabilidade técnica.</p>
-        <p class="en">A backlog ordered by business value, user need and technical feasibility.</p>
-        <div class="art"><span class="pt">→ backlog priorizado</span><span class="en">→ prioritized backlog</span></div>
-      </div>
-      <div class="step reveal">
-        <h3><span class="pt">Validar</span><span class="en">Validate</span></h3>
-        <p class="pt">Histórias com critérios de aceitação claros, review com stakeholders e iteração a partir do resultado.</p>
-        <p class="en">Stories with clear acceptance criteria, reviews with stakeholders and iteration based on results.</p>
-        <div class="art"><span class="pt">→ entrega aceita</span><span class="en">→ accepted delivery</span></div>
-      </div>
-    </div>
-
-    <div class="tools">
-      <div class="tool reveal"><h4><span class="pt">Produto &amp; agilidade</span><span class="en">Product &amp; agile</span></h4><div class="chips"><span class="chip">Scrum</span><span class="chip">Backlog</span><span class="chip"><span class="pt">Histórias de usuário</span><span class="en">User stories</span></span><span class="chip"><span class="pt">Critérios de aceitação</span><span class="en">Acceptance criteria</span></span><span class="chip">Discovery</span><span class="chip">Stakeholders</span></div></div>
-      <div class="tool reveal"><h4><span class="pt">Dados</span><span class="en">Data</span></h4><div class="chips"><span class="chip">SQL / PL-SQL</span><span class="chip">Qlik Sense</span><span class="chip">Qlik NPrinting</span><span class="chip">Apache NiFi</span><span class="chip">ETL</span><span class="chip">KPIs</span></div></div>
-      <div class="tool reveal"><h4>Cloud</h4><div class="chips"><span class="chip">AWS Athena</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">Crawler</span><span class="chip">Google Cloud</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="trajetoria">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow"><span class="pt">// trajetória</span><span class="en">// experience</span></p>
-      <h2 class="pt">De dados a produto</h2>
-      <h2 class="en">From data to product</h2>
-      <p class="sec-lead pt">7 anos entre tecnologia, Business Intelligence e produto: de construir dados a decidir o que construir.</p>
-      <p class="sec-lead en">7 years across technology, Business Intelligence and product: from building data to deciding what to build.</p>
-    </div>
-    <div class="path">
-      <ol class="timeline reveal">
-        <li class="now">
-          <span class="t-date"><span class="pt">abr 2026 — dez 2026</span><span class="en">Apr 2026 — Dec 2026</span></span>
-          <h3>Product Owner</h3>
-          <p class="t-org">Grupo Panvel</p>
-          <ul class="pt"><li>Visão e priorização do backlog alinhadas à estratégia</li><li>Cerimônias ágeis com o time de desenvolvimento</li><li>Histórias, critérios de aceitação e discovery com stakeholders</li><li>Decisões de priorização baseadas em dados e métricas</li></ul>
-          <ul class="en"><li>Product vision and backlog prioritization aligned with strategy</li><li>Agile ceremonies with the development team</li><li>Stories, acceptance criteria and discovery with stakeholders</li><li>Data- and metrics-driven prioritization decisions</li></ul>
-        </li>
-        <li>
-          <span class="t-date"><span class="pt">set 2023 — abr 2026</span><span class="en">Sep 2023 — Apr 2026</span></span>
-          <h3><span class="pt">Analista de Business Intelligence</span><span class="en">Business Intelligence Analyst</span></h3>
-          <p class="t-org">Grupo Panvel</p>
-          <ul class="pt"><li>Dashboards em Qlik Sense para comercial, logística e financeiro</li><li>Automação com NPrinting (−40% de tempo operacional)</li><li>Pipelines com Apache NiFi e PL/SQL</li></ul>
-          <ul class="en"><li>Qlik Sense dashboards for sales, logistics and finance</li><li>NPrinting automation (−40% operational time)</li><li>Pipelines with Apache NiFi and PL/SQL</li></ul>
-        </li>
-        <li>
-          <span class="t-date"><span class="pt">jul 2021 — set 2023</span><span class="en">Jul 2021 — Sep 2023</span></span>
-          <h3><span class="pt">Desenvolvedora de Business Intelligence</span><span class="en">Business Intelligence Developer</span></h3>
-          <p class="t-org">Grupo Panvel</p>
-          <ul class="pt"><li>Soluções analíticas com foco em usabilidade</li><li>Migração de BI para a AWS</li><li>Requisitos de dados e KPIs com stakeholders</li></ul>
-          <ul class="en"><li>Analytics solutions focused on usability</li><li>BI migration to AWS</li><li>Data requirements and KPIs with stakeholders</li></ul>
-        </li>
-        <li>
-          <span class="t-date"><span class="pt">set 2019 — jul 2021</span><span class="en">Sep 2019 — Jul 2021</span></span>
-          <h3><span class="pt">Estagiária de Business Intelligence</span><span class="en">Business Intelligence Intern</span></h3>
-          <p class="t-org">Grupo Panvel</p>
-          <ul class="pt"><li>Painéis em QlikView e Qlik Sense</li><li>Extração e tratamento de dados com SQL</li><li>Documentação de processos ETL</li></ul>
-          <ul class="en"><li>QlikView and Qlik Sense dashboards</li><li>Data extraction and processing with SQL</li><li>ETL process documentation</li></ul>
-        </li>
-        <li>
-          <span class="t-date"><span class="pt">ago 2017 — jan 2019</span><span class="en">Aug 2017 — Jan 2019</span></span>
-          <h3><span class="pt">Estagiária de TI</span><span class="en">IT Intern</span></h3>
-          <p class="t-org"><span class="pt">12ª Coordenadoria Regional de Educação · Porto Alegre</span><span class="en">12th Regional Education Office · Porto Alegre</span></p>
-          <ul class="pt"><li>Projeto de servidor na nuvem</li><li>Manutenção de redes e computadores</li><li>Treinamento de professores</li></ul>
-          <ul class="en"><li>Cloud server project</li><li>Network and computer maintenance</li><li>Teacher training</li></ul>
-        </li>
-      </ol>
-
-      <div class="reveal">
-        <p class="sub"><span class="pt">Formação</span><span class="en">Education</span></p>
-        <div class="edu">
-          <div class="edu-item"><div><b class="pt">Inteligência de Mercado e Análise de Dados</b><b class="en">Market Intelligence and Data Analysis</b><span>UNOPAR</span></div><em>2022–2024</em></div>
-          <div class="edu-item"><div><b class="pt">Técnico em Informática</b><b class="en">IT Technical Program</b><span>E.E.E.P. Solon Tavares</span></div><em>2016–2018</em></div>
-        </div>
-        <p class="sub" style="margin-top:36px"><span class="pt">Cursos</span><span class="en">Courses</span></p>
-        <div class="edu">
-          <div class="edu-item"><div><b>Big Data and Machine Learning Fundamentals</b><span>Google Cloud · Coursera</span></div><em>10h</em></div>
-          <div class="edu-item"><div><b>Building Batch Data Pipelines on GCP</b><span>Google Cloud · Coursera</span></div><em>15h</em></div>
-          <div class="edu-item"><div><b>Modernizing Data Lakes and Data Warehouses with GCP</b><span>Google Cloud · Coursera</span></div><em>15h</em></div>
-          <div class="edu-item"><div><b class="pt">Big Data Fundamentos</b><b class="en">Big Data Fundamentals</b><span>Data Science Academy</span></div><em>12h</em></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="contato" class="contact">
   <div class="wrap reveal">
     <p class="eyebrow"><span class="pt">// contato</span><span class="en">// contact</span></p>
@@ -625,6 +682,10 @@
     </div>
   </div>
 </section>
+
+<!-- Botão flutuante de WhatsApp -->
+<a href="https://wa.me/5551986100565?text=Ol%C3%A1%20Laura%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="wa-float pt" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>Chamar no WhatsApp</span></a>
+<a href="https://wa.me/5551986100565?text=Hi%20Laura%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" class="wa-float en" aria-label="Message me on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>Message me on WhatsApp</span></a>
 
 <footer>© 2026 Laura Duarte · Product Owner</footer>
 
